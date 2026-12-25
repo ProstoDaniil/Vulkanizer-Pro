@@ -1,319 +1,127 @@
-======================================================================
-                     ВУЛКАНИЗАТОР ПРО (alpha v0.67)
-======================================================================
+# Vulkanizer Pro
 
- ЧТО НОВОГО В ВЕРСИИ 0.67 (ЧЕЙНДЖЛОГ):
+**Windows GUI for DXVK game profiles and optional system maintenance.**
 
-1. Строгий контроль API (Оверрайд):
-   - Полностью удален ненадежный режим "Auto" при установке библиотек.
-   - Теперь программа сканирует игру и предлагает подходящий DirectX (как подсказку), но пользователь сам принимает финальное решение.
-   - Скрипт установит ТОЛЬКО те DLL, которые вы выбрали вручную (DX9, DX10, DX11 или All). Никакого "захламления" папок лишними библиотеками.
+**Alpha 0.67 · Windows x64 portable build · English / Русский · GPL-3.0-only source**
 
-2. Умное добавление папок:
-   - Полностью переработана кнопка "Добавить папку".
-   - Теперь она не добавляет слепо все .exe файлы из директории (игнорируя лаунчеры, деинсталляторы и т.д.).
-   - При выборе папки появляется удобное всплывающее окно со списком найденных игр/файлов. Вы можете галочками отметить только те .exe, которые действительно хотите оптимизировать.
+[Download the existing 0.67 release](https://github.com/ProstoDaniil/Vulkanizer-Pro/releases/tag/0%2C67) · [Release notes and SHA-256](docs/release-v0.67.md) · [English](#english) · [Русский](#русский)
 
-3. Исправление одиночного добавления:
-   - Починен баг, из-за которого ломалось ручное добавление одиночного .exe файла (кнопка с шестеренкой).
-   - Теперь при добавлении одиночного файла он моментально и корректно выбирается в списке активных игр.
+Vulkanizer Pro is an independent utility by EvilCat (see the original project credits). It helps configure the upstream [DXVK](https://github.com/doitsujin/dxvk) translation layer for selected Windows games. It is **not** DXVK itself, a graphics driver, or an official application from the DXVK team.
 
-----------------------------------------------------------------------
-🇬🇧 ENGLISH VERSION
-----------------------------------------------------------------------
+> [!CAUTION]
+> **Experimental system utility, not a certified optimizer.** This legacy alpha modifies game files and offers system-wide registry, cache, power-plan and boot-timer changes. The existing executable is **unsigned**. Use a disposable test installation or a full backup; do not bypass security warnings. No compatibility or FPS improvement is promised.
 
-======================================================================
-                     VULKANIZER PRO (alpha v0.67)
-======================================================================
+---
 
- WHAT'S NEW IN VERSION 0.67 (CHANGELOG):
+## English
 
-1. Strict API Control (Override):
-   - The unreliable "Auto" mode for library installation has been completely removed.
-   - The program now scans the game and suggests the appropriate DirectX version (as a hint), but the user makes the final decision.
-   - The script will install ONLY the DLLs you manually select (DX9, DX10, DX11, or All). No more cluttering game folders with unnecessary libraries.
+### What it does
 
-2. Smart Folder Addition:
-   - The "Add Folder" button has been completely reworked.
-   - It no longer blindly adds all .exe files from a directory (ignoring launchers, uninstallers, etc.).
-   - When you select a folder, a convenient pop-up window appears with a list of found games/files. You can use checkboxes to select only the .exe files you actually want to optimize.
+| Area | Features in 0.67 |
+| --- | --- |
+| Game library | Scans registered Steam libraries, or lets you select a game folder or one executable. Folder selection now lets you choose the files to add. |
+| DXVK profiles | Heuristically identifies executable architecture and possible graphics API; installation uses your explicit DX9, DX10, DX11 or All choice, rather than Auto. |
+| Rendering options | Writes a per-game `dxvk.conf`; offers presets, V-Sync, buffering, HUD/log settings and a legacy compatibility profile. |
+| Maintenance | Game-cache cleanup, game-profile reset, DLL rollback/deep uninstall, desktop shortcut and game launch. Some maintenance options are destructive: read the warnings below. |
+| Optional Windows tuning | Game Mode/GameDVR, power plan, CPU priority, HAGS, network/MMCSS, Fast Startup, boot timing, transparency and cache/temporary-file tools. These are opt-in, not prerequisites for DXVK. |
 
-3. Single File Addition Fix:
-   - Fixed a bug that broke the manual addition of a single .exe file (the gear button).
-   - Now, when adding a single file, it is instantly and correctly selected in the active games list.
+DXVK translates Direct3D 9/10/11 to Vulkan. Vulkanizer Pro does not implement Direct3D 12 translation (VKD3D-Proton is a different project). Its API scan is a hint, not a guarantee. Actual graphics support depends on your GPU, Vulkan driver, game engine and DXVK version. Some configuration options in the historical alpha may be ignored by a particular DXVK version.
 
+### Requirements and existing download
 
-///////////////////////////////////////////////////////////////////////////////////
-                     ВУЛКАНИЗАТОР ПРО (alpha v0.66)
-  Интеллектуальный оптимизатор & GUI-враппер для перевода игр на Vulkan API
-               ДЛЯ ИСТИННЫХ ГЕЙМЕРОВ. ОТ ТЕХ, КТО В ИГРЕ!
-======================================================================
+- Windows with a Vulkan-capable GPU and an appropriate supported driver. Consult the [upstream DXVK documentation](https://github.com/doitsujin/dxvk) for compatibility with the chosen version.
+- The existing portable archive is Windows x64; the wrapper selects 32-bit or 64-bit DXVK DLLs for the chosen game.
+- The source uses Python's standard library, including Tkinter and Windows APIs. Python 3.13 x64 with Tk/Tcl installed is the reference environment observed in the historical package; no separate pip runtime dependencies are declared in the source.
+- Internet access is required when the alpha needs to retrieve DXVK from the upstream GitHub releases. No driver or Vulkan loader is distributed as part of this repository.
 
-ОГЛАВЛЕНИЕ
-1. О проекте и благодарности
-2. Важные предупреждения и риски
-3. Специальные инструкции (Ubisoft, GTA 4)
-4. Настройки и Пресеты графики
-5. Инструменты обслуживания игр
-6. Глобальные системные твики ОС (13 штук)
-7. Инструкция по использованию
-8. Контакты и Авторы
+The established release tag is literally `0,67` (comma retained) and the archive is `vulkanizer_pro_0_67.7z`. It contains a portable EXE and an original text README. Its verified SHA-256 is published in the [release notes](docs/release-v0.67.md). The existing release has not been rebuilt or renamed.
 
-----------------------------------------------------------------------
-1. О ПРОЕКТЕ И БЛАГОДАРНОСТИ
-----------------------------------------------------------------------
-ВУЛКАНИЗАТОР ПРО — это продвинутая графическая оболочка (враппер) и комплексный оптимизатор операционной системы. 
+For source review on a separate Windows test installation, the entry point is `vulkanizer_pro_0_67.py`. It starts the GUI, queries the GPU, creates a temporary work directory, and may request administrator elevation. Static syntax checks are possible without launching the program.
 
-ВАЖНО: Этот проект НЕ является заменой или альтернативой оригинальному DXVK. Мы глубоко уважаем и ценим титанический труд Филиппа Ребо (doitsujin) и всей команды оригинального DXVK за революцию в трансляции вызовов DirectX 9/10/11 в Vulkan API! Официальный репозиторий DXVK: https://github.com/doitsujin/dxvk.
+### Safe workflow
 
-Наша утилита автоматизирует процесс внедрения:
-- Самостоятельно скачивает оригинальные библиотеки с GitHub.
-- Анализирует .exe файлы игр, определяя их разрядность (x32/x64) и используемый API (DX9, DX10, DX11).
-- Распределяет файлы, разблокирует их в Windows и генерирует оптимальный конфигурационный файл dxvk.conf на основе выбранных вами пресетов.
+1. Make a restorable copy of the target game's directory and game profiles/saves. Before system-wide changes, save a full system backup and record current settings.
+2. Choose the actual game executable. The suggested architecture/API are heuristic, so check the game documentation; choose only the wrapper DLLs the game needs. Do not target launchers, system directories or other applications.
+3. Treat multiplayer, competitive games and anti-cheat-protected titles as unsupported unless their publisher explicitly allows this kind of wrapper. Do not try to bypass anti-cheat, antivirus or Windows security controls.
+4. Test a single change in an isolated game first. Leave global Windows tuning and broad cleanup disabled unless you have independently reviewed their consequences.
+5. If a game fails to launch, stop and restore your known-good backup or use your game launcher's official file-verification/repair workflow. Do **not** delete unknown DLLs, mods or configuration files blindly.
 
-----------------------------------------------------------------------
-2. ВАЖНЫЕ ПРЕДУПРЕЖДЕНИЯ И РИСКИ
-----------------------------------------------------------------------
-Вулканизатор работает с играми на DirectX 9, 10 и 11. Однако не на всех конфигурациях все игры будут работать! Это зависит от аппаратного обеспечения (видеокарта должна поддерживать Vulkan) и особенностей самого игрового движка.
+### Important limitations of the historical alpha
 
-Что делать, если игра не запускается? (БЕЗ ПАНИКИ)
-Скрипт работает максимально безопасно. Перед заменой файлов он делает бэкапы (.bak). Если после установки Вулканизатора игра выдает ошибку, крашится или показывает черный экран, вам не нужно переустанавливать игру.
+The source review for this documentation identified several reasons not to use 0.67 on an important or production Windows installation:
 
-Просто перейдите в папку с .exe файлом игры и удалите следующие файлы:
-- d3d9.dll, d3d10core.dll, d3d11.dll, dxgi.dll
-- dxvk.conf
+- **DLL replacement and uninstall.** Install/rollback may terminate a running process by executable name, write wrapper libraries and `dxvk.conf`, and create `.bak` files. A backup attempt can fail before removal continues. Deep uninstall can also delete existing files such as ReShade settings/logs, `commandline.txt`, `d3d12.dll`, `opengl32.dll` and `vulkan-1.dll`, even if Vulkanizer did not create them. The built-in uninstall should not be relied on as a comprehensive backup solution.
+- **Profile reset and cleanup.** Profile reset uses wildcard folder matching and recursively removes certain settings filenames from Documents and app-data paths. GPU-cache and Temp/Prefetch cleanup can remove caches and temporary data used by other software. These operations are not fully reversible and may increase shader recompilation/stutter initially.
+- **System-wide tweaks.** Administrator actions can modify HKCU/HKLM values, executable-priority settings, power plans, network settings and boot-timer settings. Changes may require a reboot and can affect stability, sleep, battery life, latency or power use. The "reset all tweaks" function writes fixed defaults rather than restoring a saved copy of your original settings. It is not a transactional rollback.
+- **Upstream downloads.** The legacy implementation queries the latest DXVK release, uses a legacy or fallback package in some cases, and extracts the downloaded archive without explicit package digest/signature verification or an explicit extraction filter. The downloaded DXVK version is not pinned to this Vulkanizer release. Review this code before using the download/install feature.
+- **Unsigned historical EXE.** It is a PyInstaller-style bundled x64 executable, but an unsigned file and a matching checksum do not prove that it is safe. Do not disable protections if Windows flags it.
 
-Или воспользуйтесь кнопкой "Удалить Вулканизатор" в самой программе. Игра вернется к своему родному, чистому состоянию на DirectX. Ничего не сломается.
+For now, the existing archive is retained for historical reference. A future binary release should be rebuilt with a reproducible build recipe, verified upstream dependency downloads, explicit safe extraction, and robust backup/rollback behavior.
 
-Совет по стабильности: Для максимальной стабильности с Vulkan запускайте игры в режиме "Окно без рамки" (Borderless Windowed). Это предотвращает вылеты при сворачивании (Alt+Tab), убирает задержки ввода и гарантирует стабильную работу оверлеев.
+### Verification status
 
-----------------------------------------------------------------------
-3. СПЕЦИАЛЬНЫЕ ИНСТРУКЦИИ
-----------------------------------------------------------------------
-[Игры UBISOFT (Assassin's Creed, Watch Dogs, Far Cry и др.)]
-Оверлей Ubisoft Connect часто вызывает моментальные краши при работе с Vulkan API. Если вы устанавливаете Вулканизатор на игры Ubisoft, обязательно выполните эти шаги:
-1. Откройте лаунчер Ubisoft Connect.
-2. Перейдите в Меню -> Настройки -> вкладка "Интерфейс".
-3. Снимите галочку с пункта "Включить внутриигровой оверлей для поддерживаемых игр".
-4. Запускайте игру СТРОГО через сам лаунчер Ubisoft Connect, а не напрямую через EXE!
+This documentation refresh examined the tagged source, archive integrity, GitHub's recorded SHA-256, PE architecture and Authenticode status. The Python source was parsed and compiled without executing it. No installer or executable was launched; no DXVK, GPU driver, registry, boot, cache or power tweak was applied. This is **not** a malware certification, functional Windows test, benchmark, or reproducible-build comparison.
 
-[Ультимативный Фикс GTA 4 (и старые движки)]
-Старые движки не умеют работать с современными объемами памяти. В программе есть специальный тумблер "Эмуляция топ-видеокарты GTX 680 (Разблок памяти)".
-При его включении:
-- Видеокарта маскируется под NVIDIA GTX 680.
-- Выделяется жесткий лимит в 4096 МБ видеопамяти.
-- Создается файл commandline.txt в папке игры.
-- ВНИМАНИЕ: Современные лаунчеры Steam/Rockstar игнорируют файлы в папке. Программа скопирует нужные параметры в ваш буфер обмена (-nomemrestrict -norestrictions -availablevidmem 4096). Обязательно вставьте их в "Параметры запуска" игры в Steam! Если у вас пиратка — запускайте строго через GTAIV.exe.
+Report issues in [GitHub Issues](https://github.com/ProstoDaniil/Vulkanizer-Pro/issues). Include the Windows version/build, GPU/driver, game and selected API, DXVK version, expected/observed behavior, and relevant non-sensitive logs.
 
-----------------------------------------------------------------------
-4. НАСТРОЙКИ И ПРЕСЕТЫ ГРАФИКИ
-----------------------------------------------------------------------
-[Выбор версии DXVK]
-- Новейшая версия (Latest): v2.4+ (Требует поддержку Vulkan 1.3). Идеально для современных видеокарт.
-- Legacy-совместимая: v1.10.3 (Требует поддержку Vulkan 1.1). Специально для старых видеокарт.
+---
 
-[Принудительный выбор API (Оверрайд)]
-По умолчанию программа сама определяет API игры. Но иногда игры используют смешанные библиотеки. Вы можете принудительно заставить программу установить библиотеки только для DX9, DX10, DX11 или установить сразу Все.
+## Русский
 
-[Пресеты оптимизации (Генерация dxvk.conf)]
-1. Синематик Ультра (Cinematic): Максимальная плавность, 4 буфера, анизотропия 16x, экстремальная детализация LOD (-2.0), принудительный Sample Rate Shading.
-2. Ультра качество (Ultra): Баланс высокого качества, анизотропия 16x, детализация LOD (-1.0), тесселяция х8.
-3. Лучшая картинка (Best): Четкость и плавность, приоритет FPS, анизотропия 16x, средний LOD (-0.5). Оптимальный выбор.
-4. Сбалансированный (Balance): Оптимальное соотношение визуала и FPS, анизотропия 8x, стандартный LOD (0.0).
-5. Чистый Vulkan (Vanilla): Только чистая трансляция вызовов DXVK. Никаких графических улучшений, максимальный упор на снижение инпут-лага и высокий приоритет CPU.
+**Вулканизатор Про** — независимая графическая оболочка для DXVK и дополнительных средств обслуживания Windows. Это не собственный графический драйвер и не официальный продукт команды DXVK.
 
-[Синхронизация и Буферизация]
-ОБЯЗАТЕЛЬНО: В наших пресетах вертикальная синхронизация ВКЛЮЧЕНА ПО УМОЛЧАНИЮ через DXVK. Выключите V-Sync в настройках самой игры, чтобы избежать двойного инпут-лага!
-- V-Sync: ВКЛ (Рекомендуется), ВЫКЛ (Мин. задержка, возможны разрывы экрана), ПОЛОВИННЫЙ x2 (для лока 30/60 fps).
-- Буферизация: Двойная (2 кадра), Тройная (3 кадра — стандарт), Квадро (4 кадра — для ультра-плавности на мощных ПК).
+> [!CAUTION]
+> **Экспериментальная альфа 0.67.** Утилита изменяет файлы игры и, по отдельному выбору пользователя, системные параметры Windows. EXE в существующем релизе не подписан. Используйте отдельную тестовую систему или полную резервную копию, не отключайте средства защиты. Универсальная совместимость и прирост FPS не гарантируются.
 
-[Оверлей и Мониторинг (HUD DXVK)]
-- Без оверлея: Полностью отключен.
-- Минимальный: Только счетчик FPS.
-- Расширенный: FPS, фреймтайм, загрузка GPU, компиляция шейдеров, память.
-- Полная диагностика: Выводит на экран абсолютно все графики, версии API и статус конвейеров.
+### Возможности
 
-----------------------------------------------------------------------
-5. ИНСТРУМЕНТЫ ОБСЛУЖИВАНИЯ ИГР
-----------------------------------------------------------------------
-- Очистить кэш игры: Удаляет файлы *.dxvk-cache. Полезно, если игра начала фризить после обновления драйверов.
-- Сбросить настройки игры: Ищет и удаляет файлы конфигурации (GamerProfile.xml, settings.xml и др.) в папках Documents и AppData.
-- Удалить Вулканизатор: Глубокая очистка. Удаляет все .dll файлы DXVK, dxvk.conf, возвращает бэкапы оригинальных файлов Windows.
-- Создать ярлык: Создает прямой .lnk ярлык на рабочем столе для запуска настроенной игры.
+- Локальное сканирование библиотек Steam, добавление папки с выбором нужных EXE и добавление одного файла.
+- Определение разрядности и предположительного DirectX API. Вместо Auto пользователь сам выбирает установку DLL для DX9, DX10, DX11 или всех библиотек.
+- Профили `dxvk.conf`, настройки V-Sync, буферизации, HUD и логов, специальный режим совместимости для старых игр.
+- Средства обслуживания: очистка кэша, сброс профиля игры, удаление обёрток и восстановление DLL, создание ярлыка. Некоторые операции удаляют файлы без полного резервирования.
+- Дополнительные, необязательные системные настройки: Game Mode/GameDVR, схема питания, приоритет процессора, HAGS, сетевые параметры, быстрый запуск, таймеры загрузки, прозрачность и очистка кэшей.
 
-----------------------------------------------------------------------
-6. ГЛОБАЛЬНЫЕ СИСТЕМНЫЕ ТВИКИ ОС
-----------------------------------------------------------------------
-Вулканизатор ПРО включает 13 глубоких оптимизаций операционной системы. Требуется запуск от имени Администратора. Все твики можно откатить одной кнопкой "СБРОСИТЬ ВСЕ ТВИКИ".
+DXVK переводит Direct3D 9/10/11 в Vulkan. Vulkanizer Pro не переводит Direct3D 12 (для него существуют другие проекты). Определение API приблизительное; совместимость зависит от игры, видеокарты, драйвера и версии DXVK. Некоторые исторические параметры конфигурации могут не поддерживаться текущими версиями DXVK.
 
-1. Единый глобальный кэш DXVK: Переносит кэш всех игр в папку C:\DXVK_Cache.
-2. Игровой режим Windows (Game Mode): Принудительно активирует подавление фоновых задач.
-3. Отключение Xbox GameDVR: Отключает фоновую циклическую запись экрана.
-4. Очистка кэша драйвера GPU: Проводит чистку папок NVIDIA/DXCache, AMD/DxCache.
-5. Схема питания "Ultimate Performance": Активирует скрытую схему макс. производительности, запрещает парковку ядер.
-6. Приоритеты планировщика CPU: Меняет Win32PrioritySeparation на 26, отдавая макс. ресурсы игре.
-7. Аппаратное планирование GPU (HAGS): Управление видеопамятью в обход драйвера ОС.
-8. Сетевой стек (MMCSS): Снимает лимит сети, отдает играм приоритет 100%.
-9. Алгоритм Нагла (Низкий пинг): Отключает буферизацию пакетов (TcpAckFrequency), снижая задержки.
-10. Чистое завершение работы: Отключает быстрый запуск/гибернацию для сброса утечек памяти.
-11. Отключение HPET и таймеров: Убирает микро-фризы при резких движениях мыши.
-12. Очистка временных файлов: Жестко очищает директории Temp и Prefetch.
-13. Отключение прозрачности Windows: Отключает эффекты Aero/Fluent для экономии ресурсов GPU.
+### Системные требования и выпуск
 
-----------------------------------------------------------------------
-7. ИНСТРУКЦИЯ ПО ИСПОЛЬЗОВАНИЮ
-----------------------------------------------------------------------
-1. Запустите приложение от имени Администратора.
-2. На вкладке "Игры и Настройки" нажмите "Сканировать Steam" или добавьте игру вручную.
-3. В появившемся списке выберите игру.
-4. Настройте параметры: версию DXVK, пресет графики и оверлей.
-5. Нажмите "УСТАНОВИТЬ ВУЛКАНИЗАТОР" и дождитесь загрузки/распаковки библиотек.
-6. Нажмите "Запустить игру" (рекомендуется режим "Окно без рамки").
+- Windows, видеокарта с поддержкой Vulkan и совместимый драйвер. Сверяйтесь с [документацией DXVK](https://github.com/doitsujin/dxvk) для конкретной версии.
+- Портативный EXE — x64; DLL для игры выбираются с учётом её разрядности.
+- Исходник использует стандартную библиотеку Python, Tkinter и Windows API. В исторической сборке обнаружена среда Python 3.13 x64. Отдельные pip-зависимости для работы исходника не заявлены.
+- Интернет нужен для загрузки пакетов DXVK из upstream-репозитория, если их нет в локальном кэше.
 
-----------------------------------------------------------------------
-8. КОНТАКТЫ И АВТОРЫ
-----------------------------------------------------------------------
-Создатели враппера: EvilCat & AI (Золотой Стандарт)
-Модификация и улучшение: Звёздочка
-Связь с создателем (Telegram): @EvilCat_97
-Проект оригинального транслятора DXVK: https://github.com/doitsujin/dxvk
+[**Существующий выпуск 0.67**](https://github.com/ProstoDaniil/Vulkanizer-Pro/releases/tag/0%2C67). Исходный тег `0,67` и архив `vulkanizer_pro_0_67.7z` сохранены без переименования и пересборки. [Контрольные суммы SHA-256 и примечания к выпуску](docs/release-v0.67.md).
 
-Помните: вероятность встретить медведя с дробовиком крайне мала, но никогда не равна нулю! Приятной игры без лагов!
+Точка входа исходника для проверки на отдельной тестовой системе — `vulkanizer_pro_0_67.py`. Программа запускает GUI, получает сведения о GPU, создаёт временный рабочий каталог и может предложить повышение прав администратора.
 
-//////////////////////////////////////////////////////////////////////////////////////////
-======================================================================
-                     VULKANIZER PRO (alpha v0.66)
-  Intelligent optimizer & GUI-wrapper for translating games to Vulkan API
-                   FOR TRUE GAMERS. BY THOSE WHO PLAY!
-======================================================================
+### Перед использованием
 
-TABLE OF CONTENTS
-1. About the project and credits
-2. Important warnings and risks
-3. Special instructions (Ubisoft, GTA 4)
-4. Settings and Graphics Presets
-5. Game maintenance tools
-6. Global OS system tweaks (13 tweaks)
-7. How to use
-8. Contacts and Authors
+1. Сделайте восстанавливаемую копию папки игры, её профилей и сохранений. Системные изменения требуют отдельной полной резервной копии и фиксации исходных настроек.
+2. Добавляйте только настоящий EXE игры, не лаунчер, не системный каталог. Проверьте API и выбирайте только нужные DLL.
+3. Не используйте обёртки в сетевых, соревновательных и защищённых античитом играх, если издатель прямо не разрешает такой способ работы. Не обходите античит, антивирус или предупреждения Windows.
+4. Проверяйте по одному изменению на изолированной системе. Общесистемные твики и широкую очистку по умолчанию лучше не применять.
+5. При сбое остановитесь, восстановите проверенную копию или воспользуйтесь официальной проверкой/восстановлением файлов в лаунчере игры. Не удаляйте неизвестные DLL и конфиги наугад.
 
-----------------------------------------------------------------------
-1. ABOUT THE PROJECT AND CREDITS
-----------------------------------------------------------------------
-VULKANIZER PRO is an advanced graphical shell (wrapper) and comprehensive operating system optimizer.
+### Ограничения старой альфа-версии
 
-IMPORTANT: This project is NOT a replacement or alternative to the original DXVK. We deeply respect and appreciate the titanic work of Philip Rebo (doitsujin) and the entire original DXVK team for revolutionizing the translation of DirectX 9/10/11 calls into Vulkan API! Official DXVK repository: https://github.com/doitsujin/dxvk.
+- **Установка/удаление DLL** может принудительно закрыть процесс по имени EXE, заменить игровые библиотеки и конфиг; даже при неудачном резервировании удаление файла может продолжиться. Глубокое удаление также затрагивает чужие файлы, включая настройки ReShade, `commandline.txt`, `d3d12.dll`, `opengl32.dll` и `vulkan-1.dll`. Встроенный откат не заменяет полноценный бэкап.
+- **Сброс профиля и очистка** ищут папки по шаблону и рекурсивно удаляют некоторые файлы настроек в Documents/AppData. Очистка GPU-кэша и Temp/Prefetch затрагивает временные данные других программ; автоматического восстановления нет, повторная компиляция шейдеров может временно ухудшить плавность.
+- **Системные твики** меняют реестр HKCU/HKLM, приоритет EXE, питание, сетевые настройки и параметры таймера загрузки. Возможно потребуется перезагрузка; изменения способны повлиять на стабильность, сон, батарею и энергопотребление. Сброс всех твиков записывает заданные значения, а не сохранённое исходное состояние пользователя.
+- **Загрузка DXVK** в историческом коде использует последнюю версию либо заданный fallback/legacy-пакет, извлекает архив без явной проверки хеша/подписи и явного фильтра распаковки. Перед использованием загрузчика/установщика стоит проверить этот код.
+- **EXE без подписи.** Совпадение SHA-256 подтверждает идентичность архива, но не безопасность. Не отключайте средства защиты, если Windows показывает предупреждение.
 
-Our utility automates the deployment process:
-- Automatically downloads the original libraries from GitHub.
-- Analyzes game .exe files, determining their architecture (x32/x64) and API used (DX9, DX10, DX11).
-- Distributes files, unblocks them in Windows, and generates an optimal dxvk.conf configuration file based on your selected presets.
+### Что проверено
 
-----------------------------------------------------------------------
-2. IMPORTANT WARNINGS AND RISKS
-----------------------------------------------------------------------
-Vulkanizer works with DirectX 9, 10, and 11 games. However, not all games will work on all configurations! It depends on the hardware (the graphics card must support Vulkan) and the specific game engine.
+Проверены соответствие исходника тегу, синтаксис Python без выполнения, целостность архива, совпадение SHA-256 с данными GitHub, архитектура PE и отсутствие Authenticode-подписи. Программа **не запускалась**, DXVK не устанавливался, реестр, параметры загрузки, кэши, драйверы и питание не менялись. Функциональную совместимость, производительность и воспроизводимость сборки эта проверка не подтверждает.
 
-What to do if a game won't launch? (DON'T PANIC)
-The script works as safely as possible. Before replacing files, it makes backups (.bak). If after installing Vulkanizer the game throws an error, crashes, or shows a black screen, you do not need to reinstall the game.
+[Сообщить о проблеме](https://github.com/ProstoDaniil/Vulkanizer-Pro/issues): укажите версию Windows, GPU и драйвер, игру, выбранный API, версию DXVK, ожидаемое и фактическое поведение; приложите логи без личных путей, токенов и других чувствительных данных.
 
-Just go to the folder with the game's .exe file and delete the following files:
-- d3d9.dll, d3d10core.dll, d3d11.dll, dxgi.dll
-- dxvk.conf
+---
 
-Or use the "Uninstall Vulkanizer" button in the program itself. The game will return to its native, clean DirectX state. Nothing will break.
+## License / Лицензия
 
-Stability tip: For maximum stability with Vulkan, run games in "Borderless Windowed" mode. This prevents crashes when minimizing (Alt+Tab), eliminates input lag, and ensures stable overlay operation.
+The current Vulkanizer Pro source is licensed under **GNU General Public License v3.0 only (GPL-3.0-only)**; see [LICENSE](LICENSE). Изменения документации не заменяют исторические теги и бинарные выпуски.
 
-----------------------------------------------------------------------
-3. SPECIAL INSTRUCTIONS
-----------------------------------------------------------------------
-[UBISOFT Games (Assassin's Creed, Watch Dogs, Far Cry, etc.)]
-The Ubisoft Connect overlay often causes instant crashes when working with Vulkan API. If you are installing Vulkanizer on Ubisoft games, be sure to follow these steps:
-1. Open the Ubisoft Connect launcher.
-2. Go to Menu -> Settings -> "Interface" tab.
-3. Uncheck "Enable in-game overlay for supported games".
-4. Launch the game STRICTLY through the Ubisoft Connect launcher itself, not directly via the EXE!
+DXVK belongs to its upstream authors and is governed by its own license. Python, Tcl/Tk and packaging/runtime components likewise retain their original licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md).
 
-[Ultimate GTA 4 Fix (and old engines)]
-Old engines don't know how to work with modern memory capacities. The program has a special toggle: "Emulate top-tier graphics card GTX 680 (VRAM Unlock)".
-When enabled:
-- The graphics card is spoofed as an NVIDIA GTX 680.
-- A hard limit of 4096 MB of video memory is allocated.
-- A commandline.txt file is created in the game folder.
-- WARNING: Modern Steam/Rockstar launchers ignore files in the folder. The program will copy the necessary parameters to your clipboard (-nomemrestrict -norestrictions -availablevidmem 4096). Be sure to paste them into the game's "Launch Options" in Steam! If you have a pirated version, launch strictly through GTAIV.exe.
-
-----------------------------------------------------------------------
-4. SETTINGS AND GRAPHICS PRESETS
-----------------------------------------------------------------------
-[DXVK Version Selection]
-- Latest Version: v2.4+ (Requires Vulkan 1.3 support). Ideal for modern graphics cards.
-- Legacy-compatible: v1.10.3 (Requires Vulkan 1.1 support). Specifically for older graphics cards.
-
-[Forced API Selection (Override)]
-By default, the program determines the game's API itself. But sometimes games use mixed libraries. You can force the program to install libraries only for DX9, DX10, DX11, or install All at once.
-
-[Optimization Presets (dxvk.conf Generation)]
-1. Cinematic Ultra: Maximum smoothness, 4 buffers, 16x anisotropy, extreme LOD detail (-2.0), forced Sample Rate Shading.
-2. Ultra Quality: High quality balance, 16x anisotropy, LOD detail (-1.0), 8x tessellation.
-3. Best Picture: Clarity and smoothness, FPS priority, 16x anisotropy, medium LOD (-0.5). Optimal choice.
-4. Balanced: Optimal visual/FPS ratio, 8x anisotropy, standard LOD (0.0).
-5. Pure Vulkan (Vanilla): Only pure DXVK call translation. No graphical enhancements, maximum focus on lowering input lag and high CPU priority.
-
-[Synchronization and Buffering]
-MANDATORY: In our presets, vertical synchronization is ENABLED BY DEFAULT via DXVK. Turn off V-Sync in the game's own settings to avoid double input lag!
-- V-Sync: ON (Recommended), OFF (Min. delay, screen tearing possible), HALF x2 (for 30/60 fps locks).
-- Buffering: Double (2 frames), Triple (3 frames — standard), Quad (4 frames — for ultra-smoothness on powerful PCs).
-
-[Overlay and Monitoring (DXVK HUD)]
-- No overlay: Completely disabled.
-- Minimal: FPS counter only.
-- Extended: FPS, frametime, GPU load, shader compilation, memory.
-- Full diagnostic: Displays absolutely all charts, API versions, and pipeline status on screen.
-
-----------------------------------------------------------------------
-5. GAME MAINTENANCE TOOLS
-----------------------------------------------------------------------
-- Clear game cache: Deletes *.dxvk-cache files. Useful if the game starts freezing after driver updates.
-- Reset game settings: Finds and deletes config files (GamerProfile.xml, settings.xml, etc.) in Documents and AppData folders.
-- Uninstall Vulkanizer: Deep clean. Deletes all DXVK .dll files, dxvk.conf, and restores backups of original Windows files.
-- Create shortcut: Creates a direct .lnk shortcut on the desktop to launch the configured game.
-
-----------------------------------------------------------------------
-6. GLOBAL OS SYSTEM TWEAKS
-----------------------------------------------------------------------
-Vulkanizer PRO includes 13 deep operating system optimizations. Requires running as Administrator. All tweaks can be rolled back with a single button "RESET ALL TWEAKS".
-
-1. Unified global DXVK cache: Moves the cache of all games to the C:\DXVK_Cache folder.
-2. Windows Game Mode: Forcibly activates suppression of background tasks.
-3. Disable Xbox GameDVR: Disables background cyclic screen recording.
-4. GPU driver cache cleanup: Cleans NVIDIA/DXCache, AMD/DxCache folders.
-5. "Ultimate Performance" power plan: Activates hidden max performance scheme, disables core parking.
-6. CPU scheduler priorities: Changes Win32PrioritySeparation to 26, giving max resources to the game.
-7. Hardware-Accelerated GPU Scheduling (HAGS): Video memory management bypassing the OS driver.
-8. Network stack (MMCSS): Removes network limits, gives games 100% priority.
-9. Nagle's algorithm (Low ping): Disables packet buffering (TcpAckFrequency), reducing latency.
-10. Clean shutdown (Fast Startup): Disables fast startup/hibernation to clear memory leaks.
-11. Disable HPET and timers: Removes micro-freezes during sharp mouse movements.
-12. Clean temporary files: Hard cleans Temp and Prefetch directories.
-13. Disable Windows transparency: Disables Aero/Fluent effects to save GPU resources.
-
-----------------------------------------------------------------------
-7. HOW TO USE
-----------------------------------------------------------------------
-1. Run the application as Administrator.
-2. On the "Games and Settings" tab, click "Scan Steam" or add a game manually.
-3. Select a game from the list that appears.
-4. Adjust parameters: DXVK version, graphics preset, and overlay.
-5. Click "INSTALL VULKANIZER" and wait for libraries to download/extract.
-6. Click "Launch Game" (Borderless Windowed mode is recommended).
-
-----------------------------------------------------------------------
-8. CONTACTS AND AUTHORS
-----------------------------------------------------------------------
-Wrapper creators: EvilCat & AI (Golden Standard)
-Modification and improvement: Zvezdochka
-Creator contact (Telegram): @EvilCat_97
-Original DXVK translator project: https://github.com/doitsujin/dxvk
-
-Remember: the chances of encountering a bear with a shotgun are extremely low, but never zero! Enjoy lag-free gaming!
+Original project attribution: EvilCat and AI (as credited in the existing source). Thanks to the upstream DXVK developers and all related open-source projects.
