@@ -125,3 +125,15 @@ The current Vulkanizer Pro source is licensed under **GNU General Public License
 DXVK belongs to its upstream authors and is governed by its own license. Python, Tcl/Tk and packaging/runtime components likewise retain their original licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md).
 
 Original project attribution: EvilCat and AI (as credited in the existing source). Thanks to the upstream DXVK developers and all related open-source projects.
+
+## Screenshots / Скриншоты
+
+Original v0.67 interface rendered from the historical source with sample games and demonstration tweak statuses; DXVK was not installed and no system settings were changed. / Оригинальный интерфейс v0.67 из исторического исходника, демонстрационные игры и статусы твиков; установки DXVK и изменения системных настроек не выполнялись.
+
+![games-ru](docs/screenshot-games-ru.jpg)
+
+![games-en](docs/screenshot-games-en.jpg)
+
+![tweaks-ru](docs/screenshot-tweaks-ru.jpg)
+
+![tweaks-en](docs/screenshot-tweaks-en.jpg)
